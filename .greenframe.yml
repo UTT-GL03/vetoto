@@ -1,0 +1,7 @@
+baseURL: http://localhost
+projectName: VeToTo
+scenarios:
+  - name: Consulter une fiche
+    path: ./scenarios/sheet_consultation.js
+containers:
+  - vetoto-static_hosting-1
