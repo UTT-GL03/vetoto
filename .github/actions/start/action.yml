@@ -14,6 +14,7 @@ runs:
         npm install dummy-json
         npx dummy-json@latest ./docs/sample_campaigns_scaling.hbs > ./frontend/sample_campaigns.json
         npx dummy-json@latest ./docs/sample_sheets_scaling.hbs > ./frontend/sample_data.json
+      shell: bash
     - name: Start containers
       run: |
         docker compose up --detach
