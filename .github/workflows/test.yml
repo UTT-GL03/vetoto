@@ -19,10 +19,12 @@ jobs:
         run: |
           cd frontend
           npm install
+        shell: bash
       - name: Build frontend
         run: |
           cd frontend
           npm run build
+        shell: bash
       - name: Save frontend build for later
         uses: actions/upload-artifact@v4
         with:
@@ -43,9 +45,11 @@ jobs:
           cd GreenIT-Analysis-cli-master
           npm install
           npm link
+        shell: bash
       - name: Run GreenIT Analysis CLI
         run: |
           greenit analyse --format html --ci scenarios/sheet_consultation.yml
+        shell: bash
       - name: Save results
         uses: actions/upload-artifact@v4
         with:
@@ -53,6 +57,7 @@ jobs:
           path: Consulterunefiche.html
       - name: Watch frontend initial payload
         run: curl --silent localhost
+        shell: bash
   measure_server_energy_consumption:
     needs: build
     runs-on: ubuntu-latest
@@ -69,9 +74,11 @@ jobs:
           npm install -g corepack
           yarn
           yarn build
+        shell: bash
       - name: Run GreenFrame CLI
         run: |
           ./greenframe-cli-post-app/bin/run analyze > Consumption.txt
+        shell: bash
       - name: Save results
         uses: actions/upload-artifact@v4
         with:
