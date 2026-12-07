@@ -11,15 +11,37 @@ function App() {
     const [sheetList, setSheetList] = useState([]);
     const [campaignList, setCampaignList] = useState([]);
     useEffect(()=>{
-        fetch('/sample_data.json')
+        fetch('http://localhost:5984/vetoto-db/_find', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }, body: JSON.stringify({
+                "selector": {
+                    "campaign": {
+                        "$exists": true
+                    }
+                }
+            })
+        })
           .then(x => x.json())
           .then(data => {
-            setSheetList(data.sheets);
+            setSheetList(data.docs);
           })
-        fetch('/sample_campaigns.json')
+        fetch('http://localhost:5984/vetoto-db/_find', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }, body: JSON.stringify({
+                "selector": {
+                    "campaign": {
+                        "$exists": false
+                    }
+                }
+            })
+        })
           .then(x => x.json())
           .then(data => {
-            setCampaignList(data.campaigns);
+            setCampaignList(data.docs);
           })
     },[])
 

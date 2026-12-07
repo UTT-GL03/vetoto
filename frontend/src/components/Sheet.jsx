@@ -6,10 +6,9 @@ function Sheet() {
     const [sheet, setSheet] = useState({name:'', skills: [], aspects: [], consequences: [], refresh: undefined, fate_points: '', stunts: [], stress_track: [], campaign: undefined});
     
     useEffect(()=>{
-    fetch('/sample_data.json')
+    fetch(`http://localhost:5984/vetoto-db/${Number(sheetId)}`)
       .then(x => x.json())
-      .then(data => {
-        const dataSheet = data.sheets.find(x => x.id === sheetId);
+      .then(dataSheet => {
         const skills = [];
         const aspects = [];
         const consequences = [];
