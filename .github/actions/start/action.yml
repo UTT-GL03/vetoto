@@ -17,9 +17,25 @@ runs:
       shell: bash
     - name: Start containers
       run: |
+        export COUCHDB_USER="vetoto-db"
+        export COUCHDB_PASSWORD="kakaprout"
         docker compose up --detach
       shell: bash
     - name: Wait for frontend
       uses: docker://benel/wait-for-response:1
       with:
         args: http://localhost/ 200 30000 500
+
+    - name: Get samples
+      uses: actions/download-artifact@v4
+      with:
+        name: samples
+    - name: Upload samples
+      run: |
+        curl -X POST http://localhost:5984/vetoto-db/_bulk_docs -H "Content-Type: application/json" -d @sample_campaigns_scaling.json
+        curl -X POST http://localhost:5984/vetoto-db/_bulk_docs -H "Content-Type: application/json" -d @sample_sheets_scaling.json      
+      shell: bash
+    - name: Wait for backend
+      uses: docker://benel/wait-for-response:1
+      with:
+        args: http://localhost:5984/vetoto-db/_all_docs?limit=10 200 30000 500

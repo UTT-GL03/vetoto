@@ -5,3 +5,4 @@ scenarios:
     path: ./scenarios/sheet_consultation.js
 containers:
   - vetoto-static_hosting-1
+  - vetoto-backend-1
