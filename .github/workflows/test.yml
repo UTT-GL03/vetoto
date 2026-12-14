@@ -44,7 +44,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: samples
-          path: sample_data.json
+          path: ./frontend/sample_*.json
 
   measure_ecoindex:
     needs:
