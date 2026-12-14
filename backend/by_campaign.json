@@ -1,0 +1,7 @@
+{
+  "views": {
+    "by_campaign": {
+      "map": "function (doc) { if (doc.campaign !== undefined && doc.campaign !== null) {    emit(doc.campaign);  }}"
+    }
+  }
+}
