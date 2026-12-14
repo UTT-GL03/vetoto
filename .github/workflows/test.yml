@@ -38,8 +38,8 @@ jobs:
         uses: actions/checkout@v5
       - name: Generate sample
         run: |
-          npx --yes dummy-json sample_campaigns_scaling.hbs > sample_campaigns_scaling.json
-          npx --yes dummy-json sample_sheets_scaling.hbs > sample_sheets_scaling.json
+          npx --yes dummy-json ./docs/sample_campaigns_scaling.hbs > ./frontend/sample_campaigns_scaling.json
+          npx --yes dummy-json ./docs/sample_sheets_scaling.hbs > ./frontend/sample_sheets_scaling.json
       - name: Save samples for later
         uses: actions/upload-artifact@v4
         with:
