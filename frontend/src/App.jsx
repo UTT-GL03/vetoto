@@ -10,6 +10,8 @@ import SheetPreview from "./components/SheetPreview.jsx";
 function App() {
     const [sheetList, setSheetList] = useState([]);
     const [campaignList, setCampaignList] = useState([]);
+    const [nextBookmark, setNextBookmark] = useState()
+    const [requestedBookmark, setRequestedBookmark] = useState()
     useEffect(()=>{
         fetch('http://localhost:5984/vetoto-db/_find', {
             method: 'POST',
@@ -20,7 +22,8 @@ function App() {
                     "campaign": {
                         "$exists": true
                     }
-                }
+                },
+                limit: 30
             })
         })
           .then(x => x.json())
@@ -36,15 +39,17 @@ function App() {
                     "campaign": {
                         "$exists": false
                     }
-                }
+                },
+                bookmark: requestedBookmark,
+                limit: 10
             })
         })
           .then(x => x.json())
           .then(data => {
-            setCampaignList(data.docs);
+            setCampaignList([...campaignList ,...data.docs]);
+            setNextBookmark(data.bookmark);
           })
-    },[])
-
+    },[requestedBookmark])
     return (<>
         <BrowserRouter>
             <header>
@@ -57,6 +62,9 @@ function App() {
                 <Route path="/" element={<Navigate to="/campaign" replace />} />
                 <Route path="/campaign" element={<div className="preview-grid">
                     {campaignList.map((x, i) => (<CampaignPreview {...x} key={i}/>))}
+                    <button type="submit" onClick={ () => setRequestedBookmark(nextBookmark) }>
+                        Plus
+                    </button>
                 </div>}/>
                 <Route path="/sheet" element={<div className="preview-grid">
                     {sheetList.map((x, i) => (<SheetPreview {...x} key={i}/>))}
